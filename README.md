@@ -1,8 +1,21 @@
 # 数学与棋盘问题题解 · Verified math notes
 
-这里收录 16 组公开问题的解答、构造与精确计算。每篇都列出原题、适用条件和证明。
+这里收录 20 组公开问题的解答、构造与精确计算。每篇都列出原题、适用条件和证明。
 
-## 四道老问题的完整解答
+## 本次新增的四道题
+
+| 原题 | 解答 | 怎么复核 |
+|---|---|---|
+| [2000 年提出、2011 年修订的数字迭代问题](expanding-loops/README.md) | 前人列出的 24 个扩张循环确实齐全。7 位足以区分 160 个相位。原帖中关于整项重复出现的说法有反例。 | 三套程序，其中一套不依赖候选表，自行推导全部循环 |
+| [2012 年的极值排列计数](extremal-positions/README.md) | 判定唯一长单调子列的位置能否实现，构造对应排列，再对任意规模精确计数。可行比例趋向一半。 | 小规模穷举、逐个核查构造和精确分数误差界 |
+| [2015 年的原始数猜想](primitive-prefixes/README.md) | 16161、1616161 等无穷多个数在第九步延长自己，且没有前驱，推翻了有限性猜想。 | 九步手算证明和独立的前驱检查程序 |
+| [2015 年的披萨定理逆问题](reverse-pizza/README.md) | 对面积有限且为正的闭凸形状，任意交点与方向都能公平分配，当且仅当形状是圆盘且刀数为至少 4 的偶数。 | 完整解析证明，另用椭圆精确恒等式和角度积分检查 |
+
+两篇数字迭代笔记解答不同问题。第一篇证明已知名单的完备性，第三篇给出独立的无限反例族。极值排列一题与下一组中的下标计数来自同一位提问者，两题的边界条件和答案不同。
+
+截至 2026 年 12 月 30 日，按原题、等价表述、相关论文和具体结果检索，未找到以上四个问题更早的公开完整解答。各篇区分已有成果和本次推导。公开检索可能遗漏资料，本站不主张全球首证，题解尚未经过同行评议。
+
+## 上一批四道老问题的完整解答
 
 | 提出年份 | 原题与题解 | 结果 | 复核方式 |
 |---|---|---|---|
@@ -11,7 +24,7 @@
 | 2013 | [消除游戏开局就无解的概率有多大？](matchless/README.md) | 四色 6×6 棋盘约每 604 万局出现一次。8×8 棋盘要把概率压到十亿分之一以下，最多用 4 种颜色。 | 精确计数，用整数不等式排除所有更大的颜色数 |
 | 2016 | [一刀切开正三角形，不能翻面时能否用一块盖住另一块？](triangle-cut/README.md) | 给出判定条件和精确概率，约为 72.0578%。 | 逐角度证明与有理数误差界，核实小数点后 30 位 |
 
-截至 2026 年 12 月 30 日，按原题、等价表述与具体结果检索，未找到这四道题已有的公开完整解答。公开检索无法排除遗漏。本文不主张全球首证，也未经同行评议。下面两批早期笔记还包括已知结果的独立推导和限定范围的计算，各篇分别说明了范围与出处。
+下方两批早期笔记还包括已知结果的独立推导和限定范围的计算，各篇分别说明了范围与出处。
 
 ## 另外七组题解
 
@@ -39,7 +52,9 @@
 
 Each linked note includes its problem source, proof and scope. English and Chinese notes are included. Computational results are exact within the stated domains. Diagnostic tests for analytic proofs are supplemental. No priority or peer-review claim is implied.
 
-To run only the four studies above, use `python3 verify.py --studies`. This command needs Python 3.10 or newer and a C++17 compiler named `g++`. It compiles the board counter in a temporary directory.
+Run the four newest notes with `python3 verify.py --new`. This needs only Python 3.10 or newer with assertions enabled.
+
+For the preceding four studies (permutation loops, index sets, matchless boards and triangle cutting), use `python3 verify.py --studies`. This command needs Python 3.10 or newer and a C++17 compiler named `g++`. It compiles the board counter in a temporary directory.
 
 For a short offline check of the collection, run the following from the repository root with Python 3.10 or newer. Keep assertions enabled.
 

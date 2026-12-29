@@ -1,0 +1,28 @@
+(1,1)  sets=1  (set,rank) pairs=1
+(1,4)  sets=4  (set,rank) pairs=4
+(4,1)  sets=1  (set,rank) pairs=1
+(2,2)  sets=4  (set,rank) pairs=4
+(2,3)  sets=10  (set,rank) pairs=10
+(3,2)  sets=10  (set,rank) pairs=10
+(2,4)  sets=20  (set,rank) pairs=20
+(4,2)  sets=28  (set,rank) pairs=28
+(3,3)  sets=49  (set,rank) pairs=49
+(4,4)  sets=1511  (set,rank) pairs=1520
+(5,5)  sets=68776  (set,rank) pairs=73480
+1  1 of 1
+2  4 of 10
+3  49 of 210
+4  1511 of 6188
+5  68776 of 230230
+6  3511745 of 10295472
+7  197112656 of 536878650
+8  12269099849 of 31966749880
+9  847369479348 of 2139280241670
+10  64509354088196 of 158940114100040
+11  5372971909868617 of 12980291311103116
+12  486245570154634106 of 1155753661890967020
+n=12  error bound verified by exact arithmetic
+n=13  error bound verified by exact arithmetic
+n=20  error bound verified by exact arithmetic
+n=31  error bound verified by exact arithmetic
+n=40  error bound verified by exact arithmetic

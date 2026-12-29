@@ -78,16 +78,36 @@ def studies(full):
             py('matchless', 'check.py', counts)
 
 
+def new_notes():
+    for script in ('verify.py', 'crosscheck.py', 'frontier.py'):
+        py('expanding-loops', script)
+    py('primitive-prefixes', 'check.py')
+    py('reverse-pizza', 'check.py')
+    folder = 'extremal-positions'
+    output = run(folder, sys.executable, '-B', 'positions.py', collect=True)
+    expected = (BASE/folder/'checks.txt').read_text(encoding='utf-8')
+    assert output.splitlines() == expected.splitlines()
+    print(output, end='')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--full', action='store_true', help='also run the large computations')
     ap.add_argument('--ortools', action='store_true', help='also run the optional jigsaw CP-SAT test')
     ap.add_argument('--studies', action='store_true', help='only the four complete studies from 1995 to 2016')
+    ap.add_argument('--new', action='store_true', help='only expanding loops, primitive prefixes, reverse pizza and extremal positions')
     args = ap.parse_args()
+    if args.new and (args.studies or args.full or args.ortools):
+        ap.error('--new runs by itself')
     if args.studies and (args.full or args.ortools):
         ap.error('--studies runs by itself')
     if not __debug__:
         raise RuntimeError("Run with Python assertions enabled.")
+    if args.new or args.full:
+        new_notes()
+    if args.new:
+        print('All four new notes passed the checks. The analytic proofs are in the notes.')
+        return
     studies(args.full or args.studies)
     if args.studies:
         print('All four sets of checks passed. See the notes for the analytic proofs.')

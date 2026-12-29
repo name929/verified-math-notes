@@ -1,0 +1,97 @@
+"""Local reproducibility runner. No networking, no writes to the source tree."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import argparse
+import csv
+import os
+import subprocess
+import sys
+
+BASE = Path(__file__).resolve().parent
+ENV = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
+
+
+def run(folder, *args, collect=False):
+    cmd = [str(x) for x in args]
+    print("+", folder, *cmd, flush=True)
+    r = subprocess.run(cmd, cwd=BASE/folder, check=True, text=True, env=ENV,
+                       stdout=subprocess.PIPE if collect else None)
+    return r.stdout
+
+
+def py(folder, *args):
+    run(folder, sys.executable, '-B', *args)
+
+
+def build(folder, source, directory):
+    exe = Path(directory) / Path(source).stem
+    run(folder, 'g++', '-O3', '-std=c++17', source, '-o', exe)
+    return exe
+
+
+def slabs(directory):
+    with (BASE/'slabs/results.csv').open() as f:
+        rows = list(csv.DictReader(f))
+    expected = {(int(r['n']),int(r['side'])):r for r in rows}
+    assert len(rows) == len(expected) == 79
+    assert set(expected) == {(n,s) for n in range(1,9) for s in range(1,n*(n+1)//2+1)
+                             if s**3 >= (n*(n+1)//2)**2}
+    for source,key in [('boxes.cpp','box_nodes'),('skyline.cpp','skyline_nodes')]:
+        exe = build('slabs', source, directory)
+        seen = set()
+        for n in range(1,9):
+            lines = run('slabs', exe,n,collect=True).splitlines()
+            for row in lines:
+                if row.startswith('#'):
+                    continue
+                index, side, count, answer = row.split(',')
+                assert int(index)==n
+                point = (n,int(side))
+                assert answer == ('YES' if point in {(1,1),(3,6)} else 'NO')
+                if point not in expected:
+                    assert int(side)**3 < (n*(n+1)//2)**2
+                    continue
+                assert point not in seen
+                seen.add(point)
+                assert expected[point][key] == count and expected[point]['tileable'] == answer
+        assert seen == set(expected)
+
+
+def ranking(directory):
+    exe = build('ranking','rank.cpp', directory)
+    with (BASE/'ranking/tournaments.csv').open() as f:
+        for row in list(csv.reader(f))[1:]:
+            actual = run('ranking',exe,row[0],row[1],collect=True)
+            assert actual.strip().split(',') == row
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--full', action='store_true', help='also run the large computations')
+    ap.add_argument('--ortools', action='store_true', help='also run the optional jigsaw CP-SAT test')
+    args = ap.parse_args()
+    if not __debug__:
+        raise RuntimeError("Run with Python assertions enabled.")
+    py('crossings','verify.py')
+    py('digits','verify.py')
+    py('jigsaw','jigsaw.py')
+    py('polygon','polygon.py')
+    py('slabs','side24.py')
+    py('table','table.py')
+    if args.full:
+        py('recurrences','check.py')
+        py('ranking','check.py')
+        py('jigsaw','exclude.py','--full')
+        py('roots','verify.py','--cross')
+        with TemporaryDirectory() as tmp:
+            for source in ('solve.cpp','duration.cpp'):
+                run('pursuit',build('pursuit',source,tmp))
+            slabs(tmp)
+            ranking(tmp)
+    if args.ortools:
+        py('jigsaw','crosscheck.py')
+    print("All selected checks finished. Analytic proofs must be read separately.")
+
+
+if __name__ == '__main__':
+    main()

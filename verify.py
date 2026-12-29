@@ -65,13 +65,33 @@ def ranking(directory):
             assert actual.strip().split(',') == row
 
 
+def studies(full):
+    py('loops', 'verify.py')
+    py('index-sets', 'count.py')
+    py('triangle-cut', 'certify.py')
+    if full:
+        with TemporaryDirectory() as tmp:
+            rows = build('matchless', 'rows.cpp', tmp)
+            output = run('matchless', rows, collect=True)
+            counts = Path(tmp) / 'counts.txt'
+            counts.write_text(output, encoding='ascii')
+            py('matchless', 'check.py', counts)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--full', action='store_true', help='also run the large computations')
     ap.add_argument('--ortools', action='store_true', help='also run the optional jigsaw CP-SAT test')
+    ap.add_argument('--studies', action='store_true', help='only the four complete studies from 1995 to 2016')
     args = ap.parse_args()
+    if args.studies and (args.full or args.ortools):
+        ap.error('--studies runs by itself')
     if not __debug__:
         raise RuntimeError("Run with Python assertions enabled.")
+    studies(args.full or args.studies)
+    if args.studies:
+        print('All four sets of checks passed. See the notes for the analytic proofs.')
+        return
     py('crossings','verify.py')
     py('digits','verify.py')
     py('jigsaw','jigsaw.py')

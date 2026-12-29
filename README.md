@@ -1,10 +1,19 @@
-# Verified math notes · 数学与棋盘问题题解
+# 数学与棋盘问题题解 · Verified math notes
 
-这里收录 12 组公开问题的独立解答、构造与可复算的精确结果。每篇都附有原题链接、适用条件和证明。部分题目已有解，文中给出相应出处。没有对全球首证或同行评议作出声明。
+这里收录 16 组公开问题的解答、构造与精确计算。每篇都列出原题、适用条件和证明。
 
-**先看一个结果**　[七警追两贼](pursuit/README.md) 中，盗贼固定站在 **c3 和 e3**，无论七名警察怎样选择起始位置，盗贼都有必胜策略。两套程序逐一核对了 2,400 个开局。要查下一步怎么走，可运行该目录下的策略程序。
+## 四道老问题的完整解答
 
-## 本轮研究的七组问题
+| 提出年份 | 原题与题解 | 结果 | 复核方式 |
+|---|---|---|---|
+| 1995 | [置换循环最终都会变成恒等置换吗？](loops/README.md) | 不会。把五个符号的 120 种排列各用一次排成一圈，第 16 轮与第 4 轮逐项相同，之后永远循环。 | 两种算法逐项验证。另给出两个 60 元素的反例，分别覆盖两种起点顺序。 |
+| 2012 | [有多少个下标集合满足全部限制？](index-sets/README.md) | 给出任意正整数 $n$ 的精确计数方法，并证明合格比例趋向 $1/2$。 | 解析证明与小规模独立穷举 |
+| 2013 | [消除游戏开局就无解的概率有多大？](matchless/README.md) | 四色 6×6 棋盘约每 604 万局出现一次。8×8 棋盘要把概率压到十亿分之一以下，最多用 4 种颜色。 | 精确计数，用整数不等式排除所有更大的颜色数 |
+| 2016 | [一刀切开正三角形，不能翻面时能否用一块盖住另一块？](triangle-cut/README.md) | 给出判定条件和精确概率，约为 72.0578%。 | 逐角度证明与有理数误差界，核实小数点后 30 位 |
+
+截至 2026 年 12 月 30 日，按原题、等价表述与具体结果检索，未找到这四道题已有的公开完整解答。公开检索无法排除遗漏。本文不主张全球首证，也未经同行评议。下面两批早期笔记还包括已知结果的独立推导和限定范围的计算，各篇分别说明了范围与出处。
+
+## 另外七组题解
 
 | 题目 | 已证明的结论 | 核查方式 |
 |---|---|---|
@@ -16,7 +25,7 @@
 | [25 块交叉拼图 · 2024](crossings/README.md) | 所有接缝都能对齐。全白外沿不可能，外沿黑格最少 4 个、最多 52 个。 | 组合下界和可逐格验证的拼法 |
 | [圆桌分餐 · 2018](table/README.md) | 任意人数的最少餐品种数和构造。40 人需要 5 种。 | 注明 2012 年已有定理，另附构造程序 |
 
-## 前一轮的五组问题
+## 最初五组题解
 
 | 题目 | 结论或范围 |
 |---|---|
@@ -30,7 +39,9 @@
 
 Each linked note includes its problem source, proof and scope. English and Chinese notes are included. Computational results are exact within the stated domains. Diagnostic tests for analytic proofs are supplemental. No priority or peer-review claim is implied.
 
-For a short offline check, run the following from the repository root with Python 3.10 or newer. Keep assertions enabled.
+To run only the four studies above, use `python3 verify.py --studies`. This command needs Python 3.10 or newer and a C++17 compiler named `g++`. It compiles the board counter in a temporary directory.
+
+For a short offline check of the collection, run the following from the repository root with Python 3.10 or newer. Keep assertions enabled.
 
 ```sh
 python3 verify.py

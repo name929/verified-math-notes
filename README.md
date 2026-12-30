@@ -1,8 +1,30 @@
 # 数学与棋盘问题题解 · Verified math notes
 
-这里收录 20 组公开问题的解答、构造与精确计算。每篇都列出原题、适用条件和证明。
+这里收录 29 组公开问题的解答、构造与精确计算。各篇列明题源、证明和复核方式。
 
-## 本次新增的四道题
+## 本次新增的九篇题解
+
+**共圆圆盘的奇数覆盖面积。** 在平面上放奇数个单位圆盘，只把被覆盖奇数次的地方涂色。如果所有圆心在同一个圆上，涂色面积总不小于一个圆盘的面积。成对去掉重合圆盘后，恰剩一个圆盘时取等号。[完整证明与两套整数核验程序](odd-circle/README.md)处理了 [Carmel 与 Pinchasi 论文末页](https://ajc.maths.uq.edu.au/pdf/87/ajc_v87_p148.pdf)留下的半径大于 1 的情形。去掉共圆条件后[已有反例](https://arxiv.org/abs/2606.08337)。
+
+[English proof of the odd area bound for disks with concyclic centers](odd-circle/Proof.md)
+
+| 题源 | 题解 | 结果与复核 |
+|---|---|---|
+| 2023 | [奇数个圆心共圆的单位圆盘](odd-circle/README.md) | 证明所有半径下的面积下界与等号条件。两套独立程序分别覆盖 321 和 45,076 个闭区间。另有高维球的推论。 |
+| 2000 | [任意进制、任意窗口的连续数字求和](window-sums/README.md) | 判定值域、归零、普通循环与发散，证明发散时位数至少按指数增长。正反两种分词算法复算 25 组记录，修正一张旧表中的 6 个数。 |
+| 2000 | [所有进制中的二周期和三周期](short-cycles/README.md) | 证明原页的二周期猜想，列出全部三周期及五进制的例外。另核对 2 至 12 进制的所有长度。 |
+| 2011、2015 | [相邻数字乘积迭代](pair-products/README.md) | 每个初值最终归零或出现连续三个 8 并发散。证明不存在非零循环，给出最优步数界和极小发散片段的分类。 |
+| 2013 | [星凸多格形的唯一骨牌铺法](star-dominoes/README.md) | 对全部规模给出无重复枚举与数量级证明。用 12 块骨牌，按平移等同计有 520,836 种图形。 |
+| 2015 | [圆形台球桌的回归轨道](billiard-returns/README.md) | 任意起始半径下分别数全部回归与首次回归方向，处理相切与重复，另用两套实根计数比对 132 组参数。 |
+| 2015 | [奇数颗弹珠的嵌套袋子](odd-bags/README.md) | 整数递推及两个方向的拟多项式和首项。九颗弹珠装入四个袋子共 88 种，另用原始归属关系验证。 |
+| MathPages | [用平均距离反复造三角形](triangle-mean/README.md) | 证明每两步的相对极差至少缩小一成，三边收敛到同一正数。给出渐近速率和 3、4、5 例子的严格误差界。 |
+| 2014 | [三个平移凸体的单重、双重覆盖](three-disks/README.md) | 从三个圆盘推广到任意维的中心对称凸体，构造分片反射，刻画所有等号情形。 |
+
+两篇 2000 年的题解研究同一组问题。第一篇给出所有周期的有限判定方法，第二篇给出短周期的显式公式。相邻数字乘积是另一个运算。两篇覆盖问题也有不同的假设，一篇允许任意奇数个共圆圆心，另一篇允许任意形状的中心对称凸体但只取三个平移。
+
+这里把原帖、已有方法与本文推导分开说明。各篇的年份指所引问题或文献的年份。MathPages 那篇未核实最早发表日期。公开检索可能遗漏材料，文稿尚未经过同行评议，不作首证声明。有限计算用于证明的地方说明了覆盖范围和误差控制，样例测试不代替一般证明。
+
+## 数字迭代、极值排列与披萨定理
 
 | 原题 | 解答 | 怎么复核 |
 |---|---|---|
@@ -15,7 +37,7 @@
 
 截至 2026 年 12 月 30 日，按原题、等价表述、相关论文和具体结果检索，未找到以上四个问题更早的公开完整解答。各篇区分已有成果和本次推导。公开检索可能遗漏资料，本站不主张全球首证，题解尚未经过同行评议。
 
-## 上一批四道老问题的完整解答
+## 置换、下标集合、消除游戏与三角形切割
 
 | 提出年份 | 原题与题解 | 结果 | 复核方式 |
 |---|---|---|---|
@@ -52,9 +74,11 @@
 
 Each linked note includes its problem source, proof and scope. English and Chinese notes are included. Computational results are exact within the stated domains. Diagnostic tests for analytic proofs are supplemental. No priority or peer-review claim is implied.
 
-Run the four newest notes with `python3 verify.py --new`. This needs only Python 3.10 or newer with assertions enabled.
+To reproduce the nine studies listed first, run `python3 verify.py --further`. This uses only the Python 3.10+ standard library. Keep assertions enabled. The full run includes the 12-domino enumeration, both searches for terminating words, and both interval certificates for the odd area problem. It can take several minutes. For a faster check of one study, use the commands in its own directory.
 
-For the preceding four studies (permutation loops, index sets, matchless boards and triangle cutting), use `python3 verify.py --studies`. This command needs Python 3.10 or newer and a C++17 compiler named `g++`. It compiles the board counter in a temporary directory.
+Use `python3 verify.py --new` for the four studies on expanding loops, extremal positions, primitive prefixes and the converse pizza theorem. These also need only Python 3.10+ with assertions enabled.
+
+For the four studies (permutation loops, index sets, matchless boards and triangle cutting), use `python3 verify.py --studies`. This command needs Python 3.10 or newer and a C++17 compiler named `g++`. It compiles the board counter in a temporary directory.
 
 For a short offline check of the collection, run the following from the repository root with Python 3.10 or newer. Keep assertions enabled.
 

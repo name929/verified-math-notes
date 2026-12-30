@@ -90,19 +90,50 @@ def new_notes():
     print(output, end='')
 
 
+def further_notes(complete):
+    for folder, scripts in (
+            ('odd-circle', ['check.py', 'audit.py']),
+            ('triangle-mean', ['contraction.py', 'limit.py']),
+            ('billiard-returns', ['check.py']),
+            ('short-cycles', ['verify.py']),
+            ('pair-products', ['verify.py', 'crosscheck.py', 'patterns.py']),
+            ('odd-bags', ['check.py']),
+            ('star-dominoes', ['check.py']),
+            ('three-disks', ['check.py']),
+            ('window-sums', ['check.py', 'reverse.py'])):
+        for script in scripts:
+            py(folder, script)
+    if complete:
+        for folder, script, data, extra in (
+                ('star-dominoes', 'star.py', 'counts.txt', ['12']),
+                ('window-sums', 'terminate.py', 'records.txt', [])):
+            output = run(folder, sys.executable, '-B', script, *extra, collect=True)
+            expected = (BASE/folder/data).read_text(encoding='ascii')
+            assert output.splitlines() == expected.splitlines()
+            print(folder, data, 'verified in full')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--full', action='store_true', help='also run the large computations')
     ap.add_argument('--ortools', action='store_true', help='also run the optional jigsaw CP-SAT test')
     ap.add_argument('--studies', action='store_true', help='only the four complete studies from 1995 to 2016')
     ap.add_argument('--new', action='store_true', help='only expanding loops, primitive prefixes, reverse pizza and extremal positions')
+    ap.add_argument('--further', action='store_true', help='only the nine latest studies')
     args = ap.parse_args()
+    if args.further and (args.new or args.studies or args.full or args.ortools):
+        ap.error('--further runs by itself')
     if args.new and (args.studies or args.full or args.ortools):
         ap.error('--new runs by itself')
     if args.studies and (args.full or args.ortools):
         ap.error('--studies runs by itself')
     if not __debug__:
         raise RuntimeError("Run with Python assertions enabled.")
+    if args.further or args.full:
+        further_notes(True)
+    if args.further:
+        print('All nine studies passed the computational checks. See the notes for proofs.')
+        return
     if args.new or args.full:
         new_notes()
     if args.new:
@@ -112,6 +143,10 @@ def main():
     if args.studies:
         print('All four sets of checks passed. See the notes for the analytic proofs.')
         return
+    if not args.full:
+        py('odd-circle', 'check.py')
+        py('triangle-mean', 'contraction.py')
+        py('short-cycles', 'verify.py')
     py('crossings','verify.py')
     py('digits','verify.py')
     py('jigsaw','jigsaw.py')
